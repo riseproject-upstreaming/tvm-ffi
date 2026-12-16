@@ -79,6 +79,10 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
+      - name: Restore upstream v0.1.16 tag for fork lint
+        run: |
+          git rev-parse -q --verify refs/tags/v0.1.16 >/dev/null || \
+            git tag v0.1.16 e2179b2e82d39be91076da07d840720b6e706359
       - name: Set up uv
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7  # v10.2.0
       - name: Set up Python environment
